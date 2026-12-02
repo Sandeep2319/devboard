@@ -9,15 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check the code
-        uses: action/checkout@v4
+        uses: actions/checkout@v4
 
       - name: docker setup [Login]
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
            username: ${{ vars.DOCKERHUB_USERNAME }}
            password: ${{ secrets.DOCKERHUB_TOKEN }}
            
-      - name: docker build [build the docker]
-        uses: docker/build-push-action@v7
+      
 
 
